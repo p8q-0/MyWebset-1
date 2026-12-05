@@ -465,16 +465,16 @@
         "Customer Information:",
         `Name: ${customerName}`,
         `Phone: ${customerPhone}`,
-        `Governorate: ${customerGovernorate}`,
+        `Delivery Governorate: ${customerGovernorate}`,
         `Address: ${customerAddress}`,
         `Notes: ${customerNotes || "None"}`,
         "",
         "Products:",
         productLines,
         "",
-        `Subtotal: ${formatMoney(subtotal)}`,
-        `Shipping: ${formatMoney(shipping)}`,
-        `Total: ${formatMoney(totalPrice)}`,
+        `Product Subtotal: ${formatMoney(subtotal)}`,
+        `Delivery Fee: ${formatMoney(shipping)}`,
+        `Final Total (Products + Delivery): ${formatMoney(totalPrice)}`,
       ].join("\n");
 
       window.open(`https://wa.me/201022170260?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
