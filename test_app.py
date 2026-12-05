@@ -149,6 +149,9 @@ class TestPublicPages:
         response = client.get("/checkout")
         assert response.status_code == 200
         assert b"html" in response.data
+        assert "محافظة التوصيل".encode("utf-8") in response.data
+        assert 'value="القاهرة والجيزة"' in response.text
+        assert 'data-shipping="100"' in response.text
     
     def test_404_redirect_to_index(self, client):
         """Test non-API 404s redirect to index."""

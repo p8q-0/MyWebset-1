@@ -20,6 +20,39 @@
       <input type="tel" name="phone" autocomplete="tel" required>
     </label>
     <label>
+      <span>محافظة التوصيل</span>
+      <select name="governorate" data-governorate required>
+        <option value="">اختر المحافظة</option>
+        <option value="القاهرة والجيزة" data-shipping="100">القاهرة والجيزة - 100 ج.م</option>
+        <option value="القليوبية" data-shipping="115">القليوبية - 115 ج.م</option>
+        <option value="الغربية" data-shipping="115">الغربية - 115 ج.م</option>
+        <option value="المنوفية" data-shipping="115">المنوفية - 115 ج.م</option>
+        <option value="الفيوم" data-shipping="130">الفيوم - 130 ج.م</option>
+        <option value="أسوان" data-shipping="150">أسوان - 150 ج.م</option>
+        <option value="أسيوط" data-shipping="125">أسيوط - 125 ج.م</option>
+        <option value="الإسكندرية" data-shipping="105">الإسكندرية - 105 ج.م</option>
+        <option value="الإسماعيلية" data-shipping="115">الإسماعيلية - 115 ج.م</option>
+        <option value="الأقصر" data-shipping="150">الأقصر - 150 ج.م</option>
+        <option value="البحر الأحمر" data-shipping="150">البحر الأحمر - 150 ج.م</option>
+        <option value="البحيرة" data-shipping="105">البحيرة - 105 ج.م</option>
+        <option value="الدقهلية" data-shipping="115">الدقهلية - 115 ج.م</option>
+        <option value="الساحل الشمالي" data-shipping="153">الساحل الشمالي - 153 ج.م</option>
+        <option value="السويس" data-shipping="115">السويس - 115 ج.م</option>
+        <option value="الشرقية" data-shipping="115">الشرقية - 115 ج.م</option>
+        <option value="المنيا" data-shipping="130">المنيا - 130 ج.م</option>
+        <option value="الوادي الجديد" data-shipping="170">الوادي الجديد - 170 ج.م</option>
+        <option value="بني سويف" data-shipping="130">بني سويف - 130 ج.م</option>
+        <option value="بور سعيد" data-shipping="115">بور سعيد - 115 ج.م</option>
+        <option value="جنوب سيناء" data-shipping="170">جنوب سيناء - 170 ج.م</option>
+        <option value="دمياط" data-shipping="115">دمياط - 115 ج.م</option>
+        <option value="سوهاج" data-shipping="130">سوهاج - 130 ج.م</option>
+        <option value="شمال سيناء" data-shipping="170">شمال سيناء - 170 ج.م</option>
+        <option value="قنا" data-shipping="150">قنا - 150 ج.م</option>
+        <option value="كفر الشيخ" data-shipping="115">كفر الشيخ - 115 ج.م</option>
+        <option value="مرسى مطروح" data-shipping="150">مرسى مطروح - 150 ج.م</option>
+      </select>
+    </label>
+    <label>
       <span>Address</span>
       <textarea name="address" rows="3" required></textarea>
     </label>
@@ -33,6 +66,14 @@
   <aside class="summary-panel checkout-summary">
     <h2>Cart summary</h2>
     <div class="checkout-order-list" data-checkout-items></div>
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <strong data-checkout-subtotal>E£0.00</strong>
+    </div>
+    <div class="summary-row">
+      <span>Shipping</span>
+      <strong data-checkout-shipping>E£0.00</strong>
+    </div>
     <div class="summary-row total-row">
       <span>Total</span>
       <strong data-checkout-total>E£0.00</strong>

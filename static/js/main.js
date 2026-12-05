@@ -404,9 +404,15 @@
   function renderCheckoutSummary() {
     const list = document.querySelector("[data-checkout-items]");
     const total = document.querySelector("[data-checkout-total]");
-    if (!list || !total) return;
+    const subtotalElement = document.querySelector("[data-checkout-subtotal]");
+    const shippingElement = document.querySelector("[data-checkout-shipping]");
+    const governorateSelect = document.querySelector("[data-governorate]");
+    if (!list || !total || !subtotalElement || !shippingElement) return;
     const cart = getCart();
-    const totalPrice = cart.reduce((sum, item) => sum + Number(item.quantity || 0) * Number(item.price || 0), 0);
+    const subtotal = cart.reduce((sum, item) => sum + Number(item.quantity || 0) * Number(item.price || 0), 0);
+    const selectedOption = governorateSelect ? governorateSelect.selectedOptions[0] : null;
+    const shipping = selectedOption ? Number(selectedOption.dataset.shipping || 0) : 0;
+    const totalPrice = subtotal + shipping;
     list.innerHTML = cart.length
       ? cart.map((item) => `
           <div class="summary-row">
@@ -415,12 +421,18 @@
           </div>
         `).join("")
       : '<p class="muted">Your cart is empty. Add products before checkout.</p>';
+    subtotalElement.textContent = formatMoney(subtotal);
+    shippingElement.textContent = formatMoney(shipping);
     total.textContent = formatMoney(totalPrice);
   }
 
   function handleCheckoutSubmit() {
     const form = document.querySelector("[data-checkout-form]");
     if (!form) return;
+    const governorateSelect = form.querySelector("[data-governorate]");
+    if (governorateSelect) {
+      governorateSelect.addEventListener("change", renderCheckoutSummary);
+    }
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const cart = getCart();
@@ -432,15 +444,20 @@
       const formData = new FormData(form);
       const customerName = String(formData.get("name") || "").trim();
       const customerPhone = String(formData.get("phone") || "").trim();
+      const customerGovernorate = String(formData.get("governorate") || "").trim();
       const customerAddress = String(formData.get("address") || "").trim();
       const customerNotes = String(formData.get("notes") || "").trim();
-      if (!customerName || !customerPhone || !customerAddress) {
+      if (!customerName || !customerPhone || !customerGovernorate || !customerAddress) {
         showToast("Please complete the checkout form", "error");
         return;
       }
 
       const orderId = createOrderId();
-      const totalPrice = cart.reduce((sum, item) => sum + Number(item.quantity || 0) * Number(item.price || 0), 0);
+      const subtotal = cart.reduce((sum, item) => sum + Number(item.quantity || 0) * Number(item.price || 0), 0);
+      const governorateSelect = form.querySelector("[data-governorate]");
+      const selectedOption = governorateSelect ? governorateSelect.selectedOptions[0] : null;
+      const shipping = selectedOption ? Number(selectedOption.dataset.shipping || 0) : 0;
+      const totalPrice = subtotal + shipping;
       const productLines = cart.map((item) => `- ${item.quantity} x ${item.name} (${formatMoney(item.price)} each) = ${formatMoney(item.quantity * item.price)}`).join("\n");
       const message = [
         `Order ID: ${orderId}`,
@@ -448,12 +465,15 @@
         "Customer Information:",
         `Name: ${customerName}`,
         `Phone: ${customerPhone}`,
+        `Governorate: ${customerGovernorate}`,
         `Address: ${customerAddress}`,
         `Notes: ${customerNotes || "None"}`,
         "",
         "Products:",
         productLines,
         "",
+        `Subtotal: ${formatMoney(subtotal)}`,
+        `Shipping: ${formatMoney(shipping)}`,
         `Total: ${formatMoney(totalPrice)}`,
       ].join("\n");
 
